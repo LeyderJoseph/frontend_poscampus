@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Test API Profesión</title>
+    <link rel="stylesheet" href="styless2.css">
+</head>
+
+<body>
+
+    <h2>Pruebas API Producto</h2>
+
+    <hr>
+
+    <h3>GET por ID</h3>
+    <input type="number" id="getId" placeholder="ID">
+    <button onclick="testGetById()">Consultar</button>
+
+    <hr>
+
+    <h3>Listar todos</h3>
+    <button onclick="testBuscar()">Buscar</button>
+
+    <hr>
+
+    <h3>Crear Producto (POST)</h3>
+    <input type="text" id="postNombre" placeholder="Nombre">
+    <input type="text" id="postMarca" placeholder="Marca">
+    <input type="text" id="postStock" placeholder="Stock">
+    <input type="text" id="postPrecioCompra" placeholder="Precio de compra">
+    <input type="text" id="postPrecioVenta" placeholder="Precio de venta">
+    <button onclick="testPost()">Crear</button>
+
+    <hr>
+
+    <h3>Actualizar Producto (PUT)</h3>
+    <input type="number" id="putId" placeholder="ID">
+    <input type="text" id="putNombre" placeholder="Nombre">
+    <input type="text" id="putMarca" placeholder="Marca">
+    <input type="text" id="putStock" placeholder="Stock">
+    <input type="text" id="putPrecioCompra" placeholder="Precio de compra">
+    <input type="text" id="putPrecioVenta" placeholder="Precio de venta">
+    <button onclick="testPut()">Actualizar</button>
+
+    <hr>
+
+    <h3>Eliminar Producto (DELETE)</h3>
+    <input type="number" id="deleteId" placeholder="ID">
+    <button onclick="testDelete()">Eliminar</button>
+
+    <hr>
+
+    <pre id="resultado"></pre>
+
+    <script src="posibles_endpoints.js"></script>
+
+    <script>
+
+        function testGetById() {
+            const id = document.getElementById("getId").value;
+
+            getProductoId(id)
+                .then(data => mostrar(data))
+                .catch(error => alert(error));
+        }
+
+        function testBuscar() {
+            listar()
+                .then(data => mostrar(data))
+                .catch(error => alert(error));
+        }
+
+        function testPost() {
+            const nombre = document.getElementById("postNombre").value;
+            const marca = document.getElementById("postMarca").value;
+            const stock = document.getElementById("postStock").value;
+            const precioCompra = document.getElementById("postPrecioCompra").value;
+            const precioVenta = document.getElementById("postPrecioVenta").value;
+
+            crearProducto(nombre, marca, stock, precioCompra, precioVenta)
+                .then(data => mostrar(data))
+                .catch(error => alert(error));
+        }
+
+        function testPut() {
+            const id = document.getElementById("putId").value;
+            const nombre = document.getElementById("putNombre").value;
+            const marca = document.getElementById("putMarca").value;
+            const stock = document.getElementById("putStock").value;
+            const precioCompra = document.getElementById("putPrecioCompra").value;
+            const precioVenta = document.getElementById("putPrecioVenta").value;
+
+            actualizarProducto(id, nombre, marca, stock, precioCompra, precioVenta)
+                .then(data => mostrar(data))
+                .catch(error => alert(error));
+        }
+
+        function testDelete() {
+            const id = document.getElementById("deleteId").value;
+
+            eliminarProfesion(id)
+                .then(() => mostrar("Eliminado correctamente"))
+                .catch(error => alert(error));
+        }
+
+        function mostrar(data) {
+            document.getElementById("resultado").textContent =
+                JSON.stringify(data, null, 2);
+        }
+    </script>
+
+</body>
+
+</html>
