@@ -73,7 +73,7 @@ function crearProducto(nombre, marca, stock,precioCompra, precioVenta) {
         precioVenta: precioVenta
     };
 
-    apiFetch("http://localhost:8080/api/producto", {
+    apiFetch("https://passionate-learning-production-da1094b6.up.railway.app/api/producto", {
         method: "POST",
         body: JSON.stringify(nuevoProducto)
     })
@@ -95,7 +95,7 @@ function actualizarProducto(id,nombre, marca, stock,precioCompra, precioVenta) {
         precioVenta: precioVenta
     };
 
-    apiFetch(`http://localhost:8080/api/producto/${id}`, {
+    apiFetch(`https://passionate-learning-production-da1094b6.up.railway.app/api/producto/${id}`, {
         method: "PUT",
         body: JSON.stringify(datosActualizados)
     })
@@ -109,7 +109,7 @@ function actualizarProducto(id,nombre, marca, stock,precioCompra, precioVenta) {
 //@DeleteMapping("/api/producto/{id}")
 function eliminarProfesion(id) {
 
-    apiFetch(`http://localhost:8080/api/producto/${id}`, {
+    apiFetch(`https://passionate-learning-production-da1094b6.up.railway.app/api/producto/${id}`, {
         method: "DELETE"
     })
     .then(() => {

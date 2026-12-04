@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080";
+const API_URL = "https://passionate-learning-production-da1094b6.up.railway.app";
 let productosActuales = [];
 
 const loginSection = document.getElementById("loginSection");
@@ -39,23 +39,26 @@ async function iniciarSesion(event) {
     const password = document.getElementById("password").value;
 
     try {
-        const parametros = new URLSearchParams({ username, password });
+        const respuesta = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ username, password })
+    });
 
-        const respuesta = await fetch(`${API_URL}/auth/login?${parametros}`, {
-            method: "POST"
-        });
+    if (!respuesta.ok) {
+    throw new Error("Credenciales no válidas.");
+    }
 
-        if (!respuesta.ok) {
-            throw new Error("Credenciales no válidas.");
-        }
+    const data = await respuesta.json();
+    const token = data.token;
 
-        const token = await respuesta.text();
+    if (!token) {
+    throw new Error("El backend no devolvió un token.");
+    }
 
-        if (!token) {
-            throw new Error("El backend no devolvió un token.");
-        }
-
-        localStorage.setItem("token", token);
+    localStorage.setItem("token", token);
         mostrarAplicacion();
         mostrarMensaje("Sesión iniciada correctamente.", "exito");
         cargarProductos();
